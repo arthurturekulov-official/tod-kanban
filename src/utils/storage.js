@@ -63,7 +63,7 @@ export function initStore() {
       { id: 'u3', name: 'Данил', role: 'Backend', avatar: AVATAR_PRESETS[2] },
     ];
     write(KEYS.users, demoUsers);
-    write(KEYS.session, demoUsers[0].id);
+    write(KEYS.session, null);
 
     const demoTeams = [
       {
