@@ -1,0 +1,36 @@
+@import "tailwindcss";
+
+@keyframes toastIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes dragTilt {
+  0%, 100% {
+    transform: rotate(2.5deg) scale(1.03);
+  }
+  50% {
+    transform: rotate(4deg) scale(1.04);
+  }
+}
+
+.toast-enter {
+  animation: toastIn 0.22s ease-out forwards;
+}
+
+.card-dragging {
+  animation: dragTilt 0.55s ease-in-out infinite;
+  box-shadow: 0 20px 35px -12px rgba(24, 24, 27, 0.28);
+}
+
+body {
+  background-color: #fbf6ec;
+  color: #18181b;
+  font-family: Inter, system-ui, -apple-system, sans-serif;
+}
