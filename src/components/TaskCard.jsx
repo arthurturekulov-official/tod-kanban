@@ -1,7 +1,14 @@
-import React from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { useSortable } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
-import { Check, Trash2, Pencil, ArrowLeft, ArrowRight, GripVertical } from 'lucide-react';
+import {
+  Check,
+  Trash2,
+  Pencil,
+  ArrowLeft,
+  ArrowRight,
+  GripVertical,
+} from 'lucide-react';
 import { getTagStyle } from '../utils/storage';
 
 const PRIORITY_STYLE = {
@@ -23,6 +30,10 @@ export function TaskCard({
   onMoveTask,
   isOverlay = false,
 }) {
+  const [isRemoving, setIsRemoving] = useState(false);
+  const [isEntering, setIsEntering] = useState(false);
+  const removeTimerRef = useRef(null);
+
   const {
     attributes,
     listeners,
@@ -32,8 +43,35 @@ export function TaskCard({
     isDragging,
   } = useSortable({
     id: task.id,
-    disabled: isOverlay,
+    disabled: isOverlay || isRemoving,
   });
+
+  useEffect(() => {
+    const createdRecently =
+      typeof task.id === 'string' &&
+      task.id.startsWith('task-') &&
+      Date.now() - Number(task.id.replace('task-', '')) < 1500;
+
+    if (!isOverlay && createdRecently) {
+      setIsEntering(true);
+      const t = setTimeout(() => setIsEntering(false), 400);
+      return () => clearTimeout(t);
+    }
+  }, [task.id, isOverlay]);
+
+  useEffect(() => {
+    return () => {
+      if (removeTimerRef.current) clearTimeout(removeTimerRef.current);
+    };
+  }, []);
+
+  const handleDeleteClick = () => {
+    if (!onDeleteTask || isRemoving) return;
+    setIsRemoving(true);
+    removeTimerRef.current = setTimeout(() => {
+      onDeleteTask(task.id);
+    }, 350);
+  };
 
   const style = isOverlay
     ? undefined
@@ -48,11 +86,12 @@ export function TaskCard({
   const isDoneByMe = currentUser ? completedIds.includes(currentUser.id) : false;
 
   const statusIdx = STATUS_FLOW.indexOf(task.status);
-  const prevStatus = statusIdx > 0 ? STATUS_FLOW[statusIdx - 1] : null;
-  const nextStatus =
-    statusIdx >= 0 && statusIdx < STATUS_FLOW.length - 1
-      ? STATUS_FLOW[statusIdx + 1]
+  const prevStatus =
+    statusIdx >= 0
+      ? STATUS_FLOW[(statusIdx - 1 + STATUS_FLOW.length) % STATUS_FLOW.length]
       : null;
+  const nextStatus =
+    statusIdx >= 0 ? STATUS_FLOW[(statusIdx + 1) % STATUS_FLOW.length] : null;
 
   return (
     <div
@@ -60,7 +99,9 @@ export function TaskCard({
       style={style}
       className={`rounded-2xl border border-zinc-200 bg-white p-3.5 shadow-sm transition ${
         isOverlay ? 'card-dragging border-zinc-900' : 'hover:border-zinc-300'
-      } ${isDragging && !isOverlay ? 'opacity-35' : 'opacity-100'}`}
+      } ${isRemoving ? 'task-dissolving' : ''} ${
+        isEntering && !isRemoving ? 'task-entering' : ''
+      } ${isDragging && !isOverlay && !isRemoving ? 'opacity-35' : 'opacity-100'}`}
     >
       <div className="flex items-center justify-between gap-1.5">
         <div className="flex items-center gap-1.5">
@@ -71,7 +112,7 @@ export function TaskCard({
               {...listeners}
               style={{ touchAction: 'none' }}
               title="Потяни для переноса"
-              className="cursor-grab rounded-md p-1.5 text-zinc-400 active:cursor-grabbing hover:bg-zinc-100 hover:text-zinc-700"
+              className="cursor-grab rounded-md p-1.5 text-zinc-400 hover:bg-zinc-100 hover:text-zinc-700 active:cursor-grabbing"
             >
               <GripVertical className="h-4 w-4" />
             </button>
@@ -91,7 +132,7 @@ export function TaskCard({
               <button
                 type="button"
                 onClick={() => onMoveTask(task.id, prevStatus)}
-                title="Влево"
+                title="Влево по кругу"
                 className="rounded-lg p-1.5 text-zinc-500 hover:bg-zinc-100 hover:text-zinc-900 lg:hidden"
               >
                 <ArrowLeft className="h-3.5 w-3.5" />
@@ -101,7 +142,7 @@ export function TaskCard({
               <button
                 type="button"
                 onClick={() => onMoveTask(task.id, nextStatus)}
-                title="Вправо"
+                title="Вправо по кругу"
                 className="rounded-lg p-1.5 text-zinc-500 hover:bg-zinc-100 hover:text-zinc-900 lg:hidden"
               >
                 <ArrowRight className="h-3.5 w-3.5" />
@@ -120,9 +161,10 @@ export function TaskCard({
             {onDeleteTask && (
               <button
                 type="button"
-                onClick={() => onDeleteTask(task.id)}
+                onClick={handleDeleteClick}
+                disabled={isRemoving}
                 title="Удалить"
-                className="rounded-lg p-1.5 text-zinc-400 hover:bg-rose-50 hover:text-rose-600"
+                className="rounded-lg p-1.5 text-zinc-400 hover:bg-rose-50 hover:text-rose-600 disabled:opacity-40"
               >
                 <Trash2 className="h-3.5 w-3.5" />
               </button>
