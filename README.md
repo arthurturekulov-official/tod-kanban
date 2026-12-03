@@ -50,3 +50,9 @@ npm run build
 
 # 4. Просмотр собранной версии
 npm run preview
+
+## 🌐 Деплой и QR-код
+
+**Ссылка на приложение:** `https://tod-kanban.vercel.app/`
+
+<img src="./qrcode_vercel.png" alt="QR-код ссылки на проект" width="200" />
