@@ -1,5 +1,5 @@
 import React from 'react';
-import { CheckSquare, Users, Plus, LogIn, LogOut, Sparkles } from 'lucide-react';
+import { CheckSquare, Users, Plus, LogIn, LogOut } from 'lucide-react';
 
 export function Navbar({
   activeTab,
@@ -14,8 +14,20 @@ export function Navbar({
     <header className="sticky top-0 z-30 border-b border-stone-200/80 bg-[#fbf6ec]/95 backdrop-blur">
       <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 sm:px-5 py-3">
         <div className="flex items-center gap-2">
-          <div className="flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-xl bg-amber-500 text-white shadow-sm">
-            <Sparkles className="h-4 w-4 sm:h-5 sm:w-5" />
+        <div className="flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-xl bg-gradient-to-br from-[#d96b38] to-amber-500 text-white shadow-sm">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              className="h-4 w-4 sm:h-5 sm:w-5"
+              stroke="currentColor"
+              strokeWidth="2.3"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <rect x="3" y="4" width="4.5" height="15" rx="1.5" />
+              <rect x="9.75" y="4" width="4.5" height="10" rx="1.5" />
+              <rect x="16.5" y="4" width="4.5" height="13" rx="1.5" />
+            </svg>
           </div>
           <div className="flex items-center gap-2">
             <span className="text-base sm:text-lg font-extrabold tracking-tight text-zinc-900">

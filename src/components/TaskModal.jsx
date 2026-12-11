@@ -3,6 +3,7 @@ import { X, Tag } from 'lucide-react';
 import { RECOMMENDED_TAGS, getTagStyle } from '../utils/storage';
 
 export function TaskModal({ isOpen, onClose, onSaveTask, editingTask = null }) {
+
   const [title, setTitle] = useState('');
   const [priority, setPriority] = useState('Medium');
   const [status, setStatus] = useState('todo');
@@ -101,9 +102,9 @@ export function TaskModal({ isOpen, onClose, onSaveTask, editingTask = null }) {
                 onChange={(e) => setPriority(e.target.value)}
                 className="mt-1.5 w-full rounded-xl border border-zinc-200 px-3 py-2 text-sm outline-none focus:border-zinc-900"
               >
-                <option value="Low">Low</option>
-                <option value="Medium">Medium</option>
-                <option value="High">High</option>
+                <option value="Low">Низкий</option>
+                <option value="Medium">Средний</option>
+                <option value="High">Высокий</option>
               </select>
             </div>
 
@@ -116,9 +117,9 @@ export function TaskModal({ isOpen, onClose, onSaveTask, editingTask = null }) {
                 onChange={(e) => setStatus(e.target.value)}
                 className="mt-1.5 w-full rounded-xl border border-zinc-200 px-3 py-2 text-sm outline-none focus:border-zinc-900"
               >
-                <option value="todo">Todo</option>
-                <option value="in-progress">In Progress</option>
-                <option value="completed">Completed</option>
+                <option value="todo">К выполнению</option>
+                <option value="in-progress">В работе</option>
+                <option value="completed">Выполнено</option>
               </select>
             </div>
           </div>
