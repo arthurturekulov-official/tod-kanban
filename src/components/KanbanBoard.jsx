@@ -14,11 +14,10 @@ import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { TaskCard } from './TaskCard';
 
 const COLUMNS = [
-  { id: 'todo', title: 'Todo' },
-  { id: 'in-progress', title: 'In Progress' },
-  { id: 'completed', title: 'Completed' },
+  { id: 'todo', title: 'К выполнению' },
+  { id: 'in-progress', title: 'В работе' },
+  { id: 'completed', title: 'Выполнено' },
 ];
-
 function Column({ column, tasks, isTargetPreview, children }) {
   const { setNodeRef, isOver } = useDroppable({ id: column.id });
   const highlighted = isTargetPreview || isOver;

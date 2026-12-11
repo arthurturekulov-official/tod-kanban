@@ -5,21 +5,21 @@ export function OverviewCards({ stats, statusFilter = 'ALL', onSelectStatus }) {
   const cards = [
     {
       id: 'todo',
-      title: 'Todo',
+      title: 'К выполнению',
       count: stats.todo,
       icon: CalendarClock,
       bg: 'bg-[#f49ab2]',
     },
     {
       id: 'in-progress',
-      title: 'In Progress',
+      title: 'В работе',
       count: stats.inProgress,
       icon: Hourglass,
       bg: 'bg-[#f6c85f]',
     },
     {
       id: 'completed',
-      title: 'Completed',
+      title: 'Выполнено',
       count: stats.completed,
       icon: CheckCircle2,
       bg: 'bg-[#5ec27a]',
